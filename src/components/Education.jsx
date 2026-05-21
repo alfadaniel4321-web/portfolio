@@ -2,35 +2,41 @@ import React, { useState, useEffect } from "react";
 
 function Education() {
   const [mounted, setMounted] = useState(false);
-  const [activeLink, setActiveLink] = useState("education");
 
   useEffect(() => {
     const t = setTimeout(() => setMounted(true), 80);
     return () => clearTimeout(t);
   }, []);
 
-  const navItems = ["about", "education", "skills", "project", "contact"];
-
   return (
-    <>
-      <section id="education" className="page-section">
-        <div className="panel-left" />
-        <div className="panel-right" />
+    <section id="education" className="page-section">
+      <div className="panel-left" />
+      <div className="panel-right" />
 
-        <div className="content-wrap">
-          <p className={`section-eyebrow ${mounted ? "show" : ""}`}>Education</p>
-          <h2 className={`section-title ${mounted ? "show" : ""}`}>
-            Where I'm
-            <em>learning</em>
-          </h2>
+      <div className="content-wrap">
+        <div className={`education-layout ${mounted ? "show" : ""}`}>
 
-          <div className={`edu-timeline ${mounted ? "show" : ""}`}>
+          {/* LEFT — sticky heading */}
+          <div className="education-left">
+            <p className="section-eyebrow" style={{ opacity: 1, transform: "none" }}>
+              Education
+            </p>
+            <h2
+              className="section-title"
+              style={{ opacity: 1, transform: "none", color: "#1a4d2e" }}
+            >
+              Where I'm <em>learning</em>
+            </h2>
+          </div>
+
+          {/* RIGHT — timeline */}
+          <div className="education-right">
             <div className="edu-item">
               <div className="edu-dot" />
               <p className="edu-year">2024 – 2027</p>
               <h3 className="edu-degree">Diploma in Computer Engineering</h3>
               <p className="edu-institution">
-                Government Women's Polytechnic College, Kaimanam
+                Govt. Women's Polytechnic College, Kaimanam
               </p>
               <p className="edu-desc">
                 Core focus on programming fundamentals, computer networks,
@@ -38,13 +44,11 @@ function Education() {
               </p>
               <span className="edu-badge">Current</span>
             </div>
-
-
           </div>
-        </div>
-      </section>
 
-    </>
+        </div>
+      </div>
+    </section>
   );
 }
 

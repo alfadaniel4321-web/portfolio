@@ -45,7 +45,7 @@ function Home() {
       {/* ══════════════════════════════
           HERO
       ══════════════════════════════ */}
-      <header id="about" className="hero-section">
+      <header id="home" className="hero-section">
         <div className="panel-left" />
         <div className="panel-right" />
 
